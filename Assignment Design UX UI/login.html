@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: url(/1/1/Img/login-bg.jpg) no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+        }
+        
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .login-box {
+            background-color: rgba(255, 255, 255, 0.164);
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            width: 500px;
+            height: 200pinheri200t;
+        }
+        
+        .logo {
+            width: 80px;
+            margin-bottom: 15px;
+        }
+        
+        h2 {
+            text-align: left;
+            margin-bottom: 20px;
+            color: #534747;
+        }
+        
+        label {
+            display: block;
+            text-align: left;
+            margin: 10px 0 5px;
+            font-size: 17px;
+            color: #1b1616;
+        }
+        
+        input {
+            width: 300px;
+            padding: 8px 10px;
+            margin-bottom: 0px;
+            border-radius: 5px;
+            border: 1 solid #b1b1b1;
+        }
+        
+        .input-error {
+            border-color: #383332;
+        }
+        
+        .forgot-password {
+            display: block;
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #000000;
+        }
+        
+        button {
+            background-color: #961506;
+            margin-top: 3;
+            margin-left: 300px;
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 10px;
+            width: 100px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background-color: #c0392b;
+        }
+        
+        .password {
+            margin-left: 5px;
+        }
+        a{
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <img src="./Img/restaurant-logo.png" alt="Cafe Logo" class="logo" />
+            <h2>Log in</h2>
+            <form>
+                <label for="username">Username:
+                    <input type="text" id="username" name="username" class="input-error" />
+                </label>
+                <label for="password" class="password">Password:
+                    <input type="password" id="password" name="password" class="input-error" />
+                </label>
+                <a href="#" class="forgot-password">Forgot Password?</a>
+                <button  type="submit"> <a href="/1/1/Dashbord.html">Log in</a></button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

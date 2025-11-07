@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Settings</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  body {
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    background: #fff;
+    max-width: 900px;
+    margin: auto;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+    text-align: center;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444;
+  }
+  input, select, textarea {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #7b4b3a;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(123, 75, 58, 0.2);
+  }
+  textarea {
+    resize: vertical;
+  }
+  .checkbox-group {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .checkbox-group input {
+    width: 18px;
+    height: 18px;
+  }
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: #7b4b3a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #5c3527;
+  }
+  @media (max-width: 700px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>System Settings</h2>
+
+  <form>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="currency">Default Currency</label>
+        <select id="currency">
+          <option>US Dollar</option>
+          <option>Khmer Riel</option>
+          <option>Euro</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Default Email</label>
+        <input type="email" id="email" placeholder="admin@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="companyName">Company Name</label>
+        <input type="text" id="companyName" placeholder="Bee Coffee Shop">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Company Phone</label>
+        <input type="tel" id="phone" placeholder="Enter phone number">
+      </div>
+
+      <div class="form-group">
+        <label for="footer">Footer</label>
+        <input type="text" id="footer" placeholder="Stocky - Ultimate Inventory With POS">
+      </div>
+
+      <div class="form-group">
+        <label for="warehouse">Default Warehouse</label>
+        <select id="warehouse">
+          <option>Default Warehouse</option>
+          <option>Main Warehouse</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" rows="3" placeholder="301 Siem Reap, Cambodia"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="language">Default Language</label>
+        <select id="language">
+          <option>English</option>
+          <option>Khmer</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="checkbox-group">
+      <input type="checkbox" id="quotation" checked>
+      <label for="quotation">Create Quotation with Stock</label>
+    </div>
+
+    <button type="submit">Save Settings</button>
+  </form>
+</div>
+
+</body>
+</html>

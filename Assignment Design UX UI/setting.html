@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Restaurant Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f4f4f4;
+        }
+
+        .menu-toggle {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+            top: 0;
+            left: 0;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+
+        }
+
+        .header img {
+            height: 50px;
+            width: 50px;
+            margin-left: 30px;
+        }
+
+        .left-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .left-icons img {
+            height: 50px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+
+
+
+
+        .header .left-group {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding-left: 10px;
+        }
+
+        .logo {
+            height: 40px;
+            margin-left: 100px;
+        }
+
+        .menu-icon {
+            width: 30px;
+            height: 30px;
+            background: url('./Img/hamburger-button-computer-icons-menu-bar-line.png') center/contain no-repeat;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 60px;
+            left: -160px;
+            width: 150px;
+            height: calc(100vh - 60px);
+            background: #fff;
+            border-right: 1px solid #ddd;
+            padding: 20px 0;
+            transition: left .3s ease;
+            z-index: 900;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            padding: 15px 10px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background .3s;
+        }
+
+        .sidebar li:hover {
+            background: #f1f1f1;
+            font-weight: bold;
+        }
+
+        .sidebar img {
+            width: 40px;
+            height: 40px;
+            filter: brightness(0) saturate(100%) invert(36%) sepia(86%) saturate(749%) hue-rotate(340deg) brightness(90%) contrast(90%);
+
+        }
+
+        .sidebar p {
+            font-size: 14px;
+            color: rgb(200, 85, 85);
+        }
+
+        .menu-toggle:checked~.sidebar {
+            left: 0;
+        }
+
+        .menu-toggle:checked~.main-content {
+            margin-left: 150px;
+        }
+
+        .main-content {
+            flex-grow: 1;
+            margin-top: 60px;
+            margin-left: 0;
+            background: #f8f8f8;
+            padding: 15px;
+            transition: margin-left .3s ease;
+        }
+
+        .right-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .right-icons a.pos-button {
+            margin-right: 15px;
+            padding: 6px 12px;
+            background: #cbc1c1;
+            color: red;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .right-icons img {
+            width: 40px;
+            height: 40px;
+            margin-left: 15px;
+            border-radius: 50%;
+        }
+         * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  body {
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+  }
+  .box {
+    background: #fff;
+    width: 100%;
+    height: auto;
+    margin: opx;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+  h2 {
+    margin-bottom: 2px;
+    color: #120000;
+    text-align: left;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444;
+  }
+  input, select, textarea {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #7b4b3a;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(123, 75, 58, 0.2);
+  }
+  textarea {
+    resize: vertical;
+  }
+  .checkbox-group {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .checkbox-group input {
+    width: 10px;
+    height: 100px;
+  }
+  button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: #7b4b3a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: #5c3527;
+  }
+  @media (max-width: 700px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+        
+    </style>
+</head>
+
+<body>
+    <input type="checkbox" id="menuToggle" class="menu-toggle" />
+
+    <div class="header">
+        <div class="left-group">
+            <img src="./Img/restaurant-logo.png" alt="Logo" class="logo">
+            <label for="menuToggle" class="menu-icon"></label>
+        </div>
+
+        <div class="right-icons">
+            <a href="buttonDash.html" class="pos-button">POS</a>
+            <img src="./Img/bell.png" alt="Bell">
+            <img src="../photo_2024-03-13_12-55-37.jpg" alt="User">
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <ul>
+            <li><a href="./Dashbord.html"><img src="./Img/icons8-dashboard-100.png">
+                    <p>Dashboard</p>
+                </a></li>
+            <li><a href="./product.html"><img src="./Img/icons8-products-100.png">
+                    <p>Products</p>
+                </a></li>
+            <li><a href="./people.html"><img src="./Img/icons8-people-100.png">
+                    <p>People</p>
+                </a></li>
+            <li><a href="./setting.html"><img src="./Img/icons8-setting-100.png">
+                    <p>Settings</p>
+                </a></li>
+            <li><a href="./repoprt.html"><img src="./Img/icons8-report-100.png">
+                    <p>Reports</p>
+                </a></li>
+        </ul>
+    </div>
+    <div class="box">
+  <h2>System Settings</h2>
+  <hr>
+
+  <form>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="currency">Default Currency</label>
+        <select id="currency">
+          <option>US Dollar</option>
+          <option>Khmer Riel</option>
+          <option>Euro</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Default Email</label>
+        <input type="email" id="email" placeholder="admin@example.com">
+      </div>
+
+      <div class="form-group">
+        <label for="companyName">Company Name</label>
+        <input type="text" id="companyName" placeholder="Bee Coffee Shop">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Company Phone</label>
+        <input type="tel" id="phone" placeholder="Enter phone number">
+      </div>
+
+      <div class="form-group">
+        <label for="footer">Footer</label>
+        <input type="text" id="footer" placeholder="Stocky - Ultimate Inventory With POS">
+      </div>
+
+      <div class="form-group">
+        <label for="warehouse">Default Warehouse</label>
+        <select id="warehouse">
+          <option>Default Warehouse</option>
+          <option>Main Warehouse</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="address">Address</label>
+        <textarea id="address" rows="3" placeholder="301 Siem Reap, Cambodia"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="language">Default Language</label>
+        <select id="language">
+          <option>English</option>
+          <option>Khmer</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="Twilio">Defaults SMS Gateway</label>
+        <select id="Twilio">
+          <option>Twilio</option>
+          <option>Warehouse A</option>
+          <option>Warehouse B</option>
+        </select>
+
+      </div>
+    </div>
+
+    <div class="checkbox-group">
+      <!-- Use unique IDs for each checkbox -->
+      <input type="checkbox" id="invoiceFooter" checked>
+      <label for="invoiceFooter">Invoice Footer</label>
+      <input type="checkbox" id="quotationWithStock" checked>
+      <label for="quotationWithStock">Create Quotation with Stock</label>
+    </div>
+    <button type="submit" style="background:#7b4b3a; color:#fff; border:none; padding:12px; border-radius:8px; margin-top:20px; cursor:pointer;">Submit</button>
+
+  </form>
+
+  
+
+    
+</body>
+
+</html>

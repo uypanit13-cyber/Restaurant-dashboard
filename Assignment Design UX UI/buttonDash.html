@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Restaurant Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: #f4f4f4;
+      flex-direction: column;
+    }
+
+    input.menu-toggle {
+      display: none;
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 1000;
+    }
+
+    .header .left-group {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .logo {
+      height: 40px;
+    }
+
+    .menu-icon {
+      width: 30px;
+      height: 30px;
+      background: url('./Img/hamburger-button-computer-icons-menu-bar-line.png') center/contain no-repeat;
+      cursor: pointer;
+    }
+
+    .right-icons {
+      display: flex;
+      align-items: center;
+    }
+
+    .right-icons a.pos-button {
+      margin-right: 15px;
+      padding: 6px 12px;
+      background: #cbc1c1;
+      color: red;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .right-icons img {
+      width: 40px;
+      height: 40px;
+      margin-left: 15px;
+      border-radius: 50%;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 70px;
+      left: -160px;
+      width: 160px;
+      height: calc(100vh - 70px);
+      background: #fff;
+      border-right: 1px solid #ddd;
+      padding: 20px 0;
+      transition: left .3s ease;
+      z-index: 900;
+    }
+
+    .menu-toggle:checked ~ .sidebar {
+      left: 0;
+    }
+
+    .menu-toggle:checked ~ .main-content {
+      margin-left: 160px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      padding: 15px 10px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      transition: background .3s;
+    }
+
+    .sidebar li:hover {
+      background: #f1f1f1;
+      font-weight: bold;
+    }
+
+    .sidebar img {
+      width: 40px;
+      height: 40px;
+      filter: brightness(0) saturate(100%) invert(36%) sepia(86%) saturate(749%) hue-rotate(340deg) brightness(90%) contrast(90%);
+    }
+
+    .sidebar p {
+      font-size: 14px;
+      color: rgb(200, 85, 85);
+    }
+
+    .main-content {
+      margin-top: 70px;
+      margin-left: 0;
+      padding: 20px;
+      transition: margin-left .3s ease;
+    }
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cart,
+    .product-list {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      flex: 1 1 48%;
+    }
+
+    .text {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .text input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .text img {
+      width: 30px;
+      height: 30px;
+      margin-left: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    table th,
+    table td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #beb0b0;
+    }
+
+    .total {
+      margin-top: 100px;
+    }
+
+    .total table {
+      width: 100%;
+    }
+
+    .inputs {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      padding: 20px;
+      border-radius: 10px;
+      gap: 20px;
+    }
+
+    .input-group {
+      flex: 1;
+      min-width: 150px;
+      margin-bottom: 10px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .input-group input[type="number"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .button3 {
+      display: flex;
+      margin-top: 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .button3 button {
+      padding: 10px;
+      border: none;
+      border-radius: 20px;
+      width: 100px;
+      cursor: pointer;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .reset { background-color: #f44336; }
+    .pay { background-color: #21854b; }
+    .draft { background-color: #68240e; }
+
+    .product-list input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0 20px 0;
+      border-radius: 5px;
+      border: 1px solid #4c4747;
+      background-color: #f3eeee;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .product {
+      text-align: center;
+      max-width: 160px;
+    }
+
+    .product img {
+      width: 100%;
+      height: auto;
+      max-height: 120px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .product p {
+      margin-top: 5px;
+      font-weight: bold;
+    }
+
+    h5 {
+      width: 100%;
+      max-width: 700px;
+      height: 40px;
+      color: #2ed3ec;
+      border: 2px solid #2ed3ec;
+      background-color: #ffffff;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .page-btn {
+      width: 40px;
+      height: 40px;
+      margin: 0 5px;
+      border: none;
+      border-radius: 50%;
+      background: #e1916a;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .page-btn.active {
+      background: #a73915;
+    }
+
+    .page-btn.disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .cart,
+      .product-list {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="menuToggle" class="menu-toggle" />
+  <div class="header">
+    <div class="left-group">
+      <img src="./Img/restaurant-logo.png" alt="Logo" class="logo" />
+      <label for="menuToggle" class="menu-icon"></label>
+    </div>
+    <div class="right-icons">
+      <a href="buttonDash.html" class="pos-button">POS</a>
+      <img src="./Img/bell.png" alt="Bell">
+      <img src="../photo_2024-03-13_12-55-37.jpg" alt="User">
+    </div>
+  </div>
+  <div class="sidebar">
+    <ul>
+      <li><a href="./Dashbord.html"><img src="./Img/icons8-dashboard-100.png"><p>Dashboard</p></a></li>
+      <li><a href="./product.html"><img src="./Img/icons8-products-100.png"><p>Products</p></a></li>
+      <li><a href="./people.html"><img src="./Img/icons8-people-100.png"><p>People</p></a></li>
+      <li><a href="./setting.html"><img src="./Img/icons8-setting-100.png"><p>Settings</p></a></li>
+      <li><a href="./repoprt.html"><img src="./Img/icons8-report-100.png"><p>Reports</p></a></li>
+    </ul>
+  </div>
+  <div class="main-content">
+    <div class="container">
+      <section class="cart">
+        <div class="text">
+          <input type="text">
+          <img src="./Img/icons8-add-user-50.png" alt="">
+        </div>
+        <table>
+          <tr style="background-color: rgb(128, 123, 123);">
+            <th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th>
+          </tr>
+          <tr><td>Spaghetti</td><td>$128.00</td><td>1</td><td>$128.00</td></tr>
+          <tr><td>Coke</td><td>$5.00</td><td>2</td><td>$10.00</td></tr>
+          <tr><td>Milk</td><td>$23.00</td><td>1</td><td>$23.00</td></tr>
+        </table>
+        <div class="total">
+          <table border="1">
+            <tr><td style="background-color: #2ed3ec;"><strong>Total Payable:</strong> $161.00</td></tr>
+          </table>
+          <div class="inputs">
+            <div class="input-group"><label for="tax">Tax:</label><input type="number" id="tax" value="0"></div>
+            <div class="input-group"><label for="discount">Discount:</label><input type="number" id="discount" value="0"></div>
+            <div class="input-group"><label for="shipping">Shipping:</label><input type="number" id="shipping" value="0"></div>
+         </div>
+          <div class="button3">
+            <button class="reset"><img src="./Img/icons8-reset-48-2.png" alt=""> Reset</button>
+            <button class="pay"><img src="./Img/icons8-pay-50.png" alt=""> Pay Now</button>
+            <button class="draft"><img src="./Img/icons8-sand-timer-50.png" alt=""> Draft</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="product-list">
+        <a href="#"><h5>List of Category</h5></a>
+        <input type="text" placeholder="Search Product by Code or Name">
+        <div class="products">
+          <div class="product"><img src="./Img/food.jpg"><p>Spaghetti - $128.00</p></div>
+          <div class="product"><img src="./Img/coca.webp"><p>Coca Cola - $5.00</p></div>
+          <div class="product"><img src="./Img/milk.webp"><p>Milk - $23.00</p></div>
+          <div class="product"><img src="./Img/sirloin-steak-recipe.jpg"><p>Steak - $250.00</p></div>
+          <div class="product"><img src="./Img/burger.webp"><p>Burger - $25.00</p></div>
+          <div class="product"><img src="./Img/delish-220517-dirty-shirley-cocktail-001-ab-web-1657145301.jpg.avif"><p>Cocktail - $28.00</p></div>
+        </div>
+        <div class="pagination">
+          <button class="page-btn prev disabled">‹</button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn next">›</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
